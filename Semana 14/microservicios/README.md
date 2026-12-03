@@ -65,18 +65,18 @@ Invoke-RestMethod http://localhost:8084/api/pedidos
 
 ### Retry para Cliente
 
-`ResilienciaService.obtenerCliente` reintenta errores de comunicación hasta 3 intentos, con 1 segundo entre intentos, y el Circuit Breaker abre el circuito cuando la tasa de error alcanza el umbral configurado. Si el servicio falla, devuelve `FALLBACK_RETRY`; el circuito vuelve a permitir llamadas después de 10 segundos. Para observarlo, detén `cliente-service` y vuelve a consultar `/api/pedidos`; revisa los logs de `pedido-service`.
+`ResilienciaService.obtenerCliente` reintenta errores de comunicación hasta 3 intentos, con 1 segundo entre intentos, y el Circuit Breaker abre el circuito cuando la tasa de error alcanza el umbral configurado. Si el servicio falla, devuelve `FALLBACK_RETRY`; el circuito vuelve a permitir llamadas después de 10 segundos. Para observarlo, detén `cliente-service` y vuelve a consultar `/api/pedidos`; revisa los mensajes `Intentando consultar cliente-service` y `Fallback Retry` en la consola de `pedido-service`.
 
 ### Bulkhead para Producto
 
-`ResilienciaService.obtenerProducto` limita la consulta a dos llamadas simultáneas y no espera por un cupo libre. Además, el Circuit Breaker abre el circuito cuando detecta fallas repetidas. Abre varias terminales y ejecuta en paralelo `Invoke-RestMethod http://localhost:8084/api/pedidos`. Las llamadas que excedan el límite reciben `FALLBACK_BULKHEAD`; las que obtienen cupo esperan la demora configurada de 10 segundos.
+`ResilienciaService.obtenerProducto` limita la consulta a dos llamadas simultáneas y no espera por un cupo libre. Además, el Circuit Breaker abre el circuito cuando detecta fallas repetidas. Abre varias terminales y ejecuta en paralelo `Invoke-RestMethod http://localhost:8084/api/pedidos`. Las llamadas que excedan el límite reciben `FALLBACK_BULKHEAD`; la consola de Pedido muestra `Consultando producto-service` y el mensaje de fallback. Las que obtienen cupo esperan la demora configurada de 10 segundos.
 
 ## Evidencias para el informe
 
 1. Captura del JSON en `/cliente-service/default`, `/producto-service/default` y `/pedido-service/default`.
 2. Captura de `GET /api/pedidos` con Cliente y Producto activos.
-3. Detén Cliente, repite la consulta y captura `FALLBACK_RETRY` junto a los tres intentos en la consola de Pedido.
-4. Lanza varias solicitudes concurrentes de Pedido y captura `FALLBACK_BULKHEAD`.
+3. Detén Cliente, repite la consulta y captura `FALLBACK_RETRY` junto a las líneas `Intentando consultar cliente-service` y `Fallback Retry` en la consola de Pedido.
+4. Lanza varias solicitudes concurrentes de Pedido y captura `FALLBACK_BULKHEAD` y el mensaje de fallback en la consola de Pedido.
 5. Vuelve a iniciar Cliente y Producto, y guarda las evidencias antes/después de cada escenario.
 
 ## Retry y Bulkhead
