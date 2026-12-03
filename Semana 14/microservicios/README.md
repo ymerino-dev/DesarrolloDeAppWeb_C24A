@@ -77,7 +77,39 @@ Invoke-RestMethod http://localhost:8084/api/pedidos
 2. Captura de `GET /api/pedidos` con Cliente y Producto activos.
 3. Detén Cliente, repite la consulta y captura `FALLBACK_RETRY` junto a las líneas `Intentando consultar cliente-service` y `Fallback Retry` en la consola de Pedido.
 4. Lanza varias solicitudes concurrentes de Pedido y captura `FALLBACK_BULKHEAD` y el mensaje de fallback en la consola de Pedido.
-5. Vuelve a iniciar Cliente y Producto, y guarda las evidencias antes/después de cada escenario.
+5. Las capturas obtenidas al ejecutar estos escenarios están adjuntas en la sección «Capturas de evidencia».
+
+## Capturas de evidencia
+
+Las siguientes imágenes corresponden a respuestas HTTP y logs obtenidos al ejecutar los servicios localmente el 2 de diciembre de 2026. Se presentan con formato legible para el informe; los JSON y extractos de consola de respaldo también están en `Semana 14/evidencias/`.
+
+### Config Server
+
+![Respuesta real de Config Server para pedido-service](../evidencias/01-config-server.png)
+
+### Pedido con Cliente y Producto disponibles
+
+![GET /api/pedidos responde con ambos servicios disponibles](../evidencias/02-pedido-normal.png)
+
+### Retry al detener Cliente
+
+![Tres intentos de Retry, fallback y respuesta de Pedido](../evidencias/03-retry-fallback.png)
+
+### Bulkhead con solicitudes concurrentes
+
+![Dos llamadas concurrentes aceptadas y la tercera controlada por Bulkhead](../evidencias/04-bulkhead-concurrencia.png)
+
+### Demoras simuladas
+
+![Cliente demora cinco segundos y Producto diez segundos](../evidencias/05-demoras-servicios.png)
+
+### Código de resiliencia
+
+![Implementación de Retry, Bulkhead y métodos fallback](../evidencias/06-codigo-patrones.png)
+
+### Archivos de configuración
+
+![Importación de Config Server y parámetros centralizados](../evidencias/07-configuracion.png)
 
 ## Retry y Bulkhead
 
@@ -94,10 +126,12 @@ Retry repite una operación que falla de forma transitoria; resulta útil ante c
 ## Estructura
 
 ```text
-Semana 14/microservicios/
-├── config-server/
-├── config-repo/
-├── cliente-service/
-├── producto-service/
-└── pedido-service/
+Semana 14/
+├── evidencias/
+└── microservicios/
+    ├── config-server/
+    ├── config-repo/
+    ├── cliente-service/
+    ├── producto-service/
+    └── pedido-service/
 ```

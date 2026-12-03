@@ -1,0 +1,23 @@
+[
+  {
+    "solicitud": "Solicitud 1",
+    "inicio": "22:30:40.636",
+    "cliente": "OK",
+    "producto": "OK",
+    "detalle": "Consulta de producto completada"
+  },
+  {
+    "solicitud": "Solicitud 2",
+    "inicio": "22:30:40.850",
+    "cliente": "OK",
+    "producto": "OK",
+    "detalle": "Consulta de producto completada"
+  },
+  {
+    "solicitud": "Solicitud 3",
+    "inicio": "22:30:41.055",
+    "cliente": "OK",
+    "producto": "FALLBACK_BULKHEAD",
+    "detalle": "Capacidad de consultas de producto ocupada o servicio no disponible: BulkheadFullException"
+  }
+]

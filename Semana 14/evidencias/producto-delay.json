@@ -1,0 +1,11 @@
+{
+  "url": "http://localhost:8083/api/productos/1",
+  "elapsedSeconds": 10.0,
+  "response": {
+    "nombre": "Laptop",
+    "servicio": "producto-service",
+    "demoraMs": 10000,
+    "id": 1,
+    "precio": 2500
+  }
+}

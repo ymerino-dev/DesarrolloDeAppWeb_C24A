@@ -1,0 +1,24 @@
+{
+  "idProducto": 1,
+  "total": 2500,
+  "idCliente": 1,
+  "idPedido": 1,
+  "producto": {
+    "estado": "OK",
+    "datos": {
+      "nombre": "Laptop",
+      "servicio": "producto-service",
+      "demoraMs": 10000,
+      "id": 1,
+      "precio": 2500
+    },
+    "detalle": "Consulta de producto completada"
+  },
+  "cliente": {
+    "estado": "FALLBACK_RETRY",
+    "datos": {
+      "id": 1
+    },
+    "detalle": "Cliente no disponible después de los reintentos: ResourceAccessException"
+  }
+}

@@ -1,0 +1,5 @@
+Intentando consultar cliente-service, id=1
+Intentando consultar cliente-service, id=1
+Intentando consultar cliente-service, id=1
+Fallback Retry para cliente-service: ResourceAccessException
+Consultando producto-service, id=1

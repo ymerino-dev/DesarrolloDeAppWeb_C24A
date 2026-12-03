@@ -1,0 +1,10 @@
+{
+  "url": "http://localhost:8081/api/clientes/1",
+  "elapsedSeconds": 5.2,
+  "response": {
+    "id": 1,
+    "nombre": "Ana Merino",
+    "demoraMs": 5000,
+    "servicio": "cliente-service"
+  }
+}

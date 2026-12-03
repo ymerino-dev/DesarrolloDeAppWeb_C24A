@@ -1,0 +1,32 @@
+{
+  "name": "pedido-service",
+  "profiles": [
+    "default"
+  ],
+  "label": null,
+  "version": null,
+  "state": null,
+  "propertySources": [
+    {
+      "name": "file:../config-repo/pedido-service.yml",
+      "source": {
+        "server.port": 8084,
+        "servicios.cliente-url": "http://localhost:8081",
+        "servicios.producto-url": "http://localhost:8083",
+        "resilience4j.retry.instances.clienteRetry.max-attempts": 3,
+        "resilience4j.retry.instances.clienteRetry.wait-duration": "1s",
+        "resilience4j.retry.instances.clienteRetry.retry-exceptions[0]": "org.springframework.web.client.RestClientException",
+        "resilience4j.circuitbreaker.instances.clienteCircuitBreaker.sliding-window-size": 5,
+        "resilience4j.circuitbreaker.instances.clienteCircuitBreaker.minimum-number-of-calls": 3,
+        "resilience4j.circuitbreaker.instances.clienteCircuitBreaker.failure-rate-threshold": 50,
+        "resilience4j.circuitbreaker.instances.clienteCircuitBreaker.wait-duration-in-open-state": "10s",
+        "resilience4j.circuitbreaker.instances.productoCircuitBreaker.sliding-window-size": 5,
+        "resilience4j.circuitbreaker.instances.productoCircuitBreaker.minimum-number-of-calls": 3,
+        "resilience4j.circuitbreaker.instances.productoCircuitBreaker.failure-rate-threshold": 50,
+        "resilience4j.circuitbreaker.instances.productoCircuitBreaker.wait-duration-in-open-state": "10s",
+        "resilience4j.bulkhead.instances.productoBulkhead.max-concurrent-calls": 2,
+        "resilience4j.bulkhead.instances.productoBulkhead.max-wait-duration": 0
+      }
+    }
+  ]
+}
