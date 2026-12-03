@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: producto-service
+  config:
+    import: configserver:http://localhost:8888
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
