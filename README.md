@@ -1,42 +1,42 @@
 # Desarrollo de Aplicaciones Web C24A
 
-Repositorio académico para organizar los laboratorios y proyectos del curso **Desarrollo de Aplicaciones Web** por semana.
-
-Cada carpeta semanal contiene el material correspondiente a esa entrega. La raíz presenta el repositorio; cada semana puede incluir su propia guía o README con los detalles del trabajo.
+Repositorio académico del curso **Desarrollo de Aplicaciones Web**. El material se organiza por semana e incluye laboratorios y proyectos del curso.
 
 ## Contenido por semana
 
 | Semana | Contenido |
 |---|---|
-| 01 | Material pendiente de incorporar |
-| 02 | Material pendiente de incorporar |
-| 03 | Material pendiente de incorporar |
-| 04 | Material pendiente de incorporar |
-| 05 | Material pendiente de incorporar |
-| 06 | Material pendiente de incorporar |
-| 07 | Material pendiente de incorporar |
-| 08 | Laboratorio 08: pruebas del API de Productos y CRUD de Categorías. Consulta la [guía de la Semana 08](Semana%2008/README.md). |
-| 09 | Proyecto de la Semana 09 (ver contenido de la carpeta). |
-| 12 | Evaluación: servidor de descubrimiento Eureka (Spring Cloud Netflix). Proyecto [ms-eureka-server](Semana%2012/Evaluacion/ms-eureka-server). |
+| 01–07 | Material de las primeras semanas. |
+| 08 | Laboratorio de API de Productos y CRUD de Categorías. [Ver guía](Semana%2008/README.md). |
+| 09 | Proyecto de la Semana 09. |
+| 11 | Microservicios de Cliente, Producto y Pedido. |
+| 12 | Evaluación de servidor de descubrimiento Eureka. |
+| 13 | Arquitectura de microservicios con Gateway y servicios de dominio. [Ver documentación](Semana%2013/microservicios/README.md). |
+| 14 | Config Server y patrones de resiliencia: Retry y Bulkhead en llamadas de Pedido a Cliente y Producto. [Abrir el laboratorio](Semana%2014/microservicios/README.md). |
 
-## Organización
+## Semana 14
+
+El laboratorio autocontenido incluye Config Server, configuración centralizada por servicio, endpoints de demostración con demoras controladas y un servicio Pedido que integra Retry y Bulkhead. Las instrucciones de ejecución, verificación y evidencias están en [Semana 14/microservicios](Semana%2014/microservicios/README.md).
+
+## Estructura
 
 ```text
-DesarrolloAppWeb_C24A/
-├── README.md                 # Presentación y navegación del repositorio
-├── Semana 01/
-├── Semana 02/
-├── Semana 03/
-├── Semana 04/
-├── Semana 05/
-├── Semana 06/
-├── Semana 07/
+DesarrolloDeAppWeb_C24A/
+├── README.md
 ├── Semana 08/
-│   ├── README.md             # Descripción técnica del Laboratorio 08
-│   └── demo01/               # Proyecto Spring Boot
-└── Semana 12/
-    └── Evaluacion/
-        └── ms-eureka-server/ # Servidor Eureka (Spring Cloud Netflix)
+├── Semana 09/
+├── Semana 11/
+├── Semana 12/
+├── Semana 13/
+└── Semana 14/
+    └── microservicios/
+        ├── config-server/
+        ├── config-repo/
+        ├── cliente-service/
+        ├── producto-service/
+        └── pedido-service/
 ```
 
-Las carpetas 01–07 quedan preparadas para incorporar sus entregas cuando estén disponibles. El trabajo implementado actualmente está en las carpetas Semana 08, Semana 09 y Semana 12.
+## Repositorio
+
+[github.com/ymerino-dev/DesarrolloDeAppWeb_C24A](https://github.com/ymerino-dev/DesarrolloDeAppWeb_C24A)
