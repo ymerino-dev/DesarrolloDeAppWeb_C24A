@@ -18,51 +18,51 @@ Implementación del laboratorio de observabilidad basada en los microservicios p
 
 ## Requisitos
 
-- Java 17 y Maven 3.6.3+ para Spring.
+- JDK 17 y conexión a Internet para que `mvnw.cmd` descargue Maven y las dependencias en el primer uso. El wrapper está incluido en cada servicio.
 - Docker Desktop con Docker Compose para Prometheus y Grafana.
 - Puertos 3000, 8080–8084, 8761, 8888 y 9090 disponibles.
 
 ## Arranque
 
-Ejecuta cada bloque en una terminal distinta. Los comandos son relativos a `Semana15/microservicios`. Inicia Eureka primero y Config Server después:
+Abre una terminal en la carpeta `Semana15/microservicios`. Ejecuta cada bloque en una terminal distinta. El comando `mvnw.cmd` descarga Maven 3.10.2 la primera vez y comprueba el SHA-512 del archivo; no necesitas instalar el comando global `mvn`. Inicia Eureka primero y Config Server después:
 
 ```powershell
 cd eureka-server
-mvn spring-boot:run
+mvnw.cmd spring-boot:run
 ```
 
 ```powershell
 cd config-server
-mvn spring-boot:run
+mvnw.cmd spring-boot:run
 ```
 
 A continuación inicia los servicios de dominio:
 
 ```powershell
 cd cliente-service
-mvn spring-boot:run
+mvnw.cmd spring-boot:run
 ```
 
 ```powershell
 cd categoria-service
-mvn spring-boot:run
+mvnw.cmd spring-boot:run
 ```
 
 ```powershell
 cd producto-service
-mvn spring-boot:run
+mvnw.cmd spring-boot:run
 ```
 
 ```powershell
 cd pedido-service
-mvn spring-boot:run
+mvnw.cmd spring-boot:run
 ```
 
 Por último, en otra terminal:
 
 ```powershell
 cd gateway-service
-mvn spring-boot:run
+mvnw.cmd spring-boot:run
 ```
 
 Producto, Cliente y Pedido leen sus puertos desde `config-repo/`; Categoría usa el puerto 8082 en su configuración local. Los servicios de dominio se registran en Eureka y Gateway habilita rutas dinámicas con formato `/nombre-servicio/**`.
@@ -92,7 +92,7 @@ Grafana inicia con `admin` / `admin`; cambia la contraseña si se expone fuera d
 
 ## Capturas para el informe
 
-El entorno de trabajo no tiene Maven ni Docker instalados, por lo que no pude iniciar los servicios ni adjuntar capturas reales de runtime. No presento imágenes simuladas como si fueran resultados. Después de ejecutar la guía, guarda las capturas reales en `Semana15/evidencias/`:
+El wrapper del proyecto instala Maven localmente al primer uso. Para generar las capturas hace falta ejecutar la aplicación con JDK 17 y tener Docker Desktop activo para Prometheus y Grafana. Guarda las capturas reales en `Semana15/evidencias/`:
 
 - `01-actuator-health.png`: health UP de Producto.
 - `02-actuator-prometheus.png`: métricas expuestas por Producto.
